@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>대시보드</title>
+    <meta name="description" content="로그인 성공 후 나타나는 대시보드 페이지입니다.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .welcome-text {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 30px;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Floating Shapes -->
+    <div class="floating-shape shape-1"></div>
+    <div class="floating-shape shape-2"></div>
+    <div class="floating-shape shape-3"></div>
+
+    <div class="form-wrapper">
+        <div class="form-container">
+            <h3>로그인 성공!</h3>
+            <p class="welcome-text">
+                <span id="user-name-display" style="color: #00d2ff; font-weight: 600;">사용자</span>님 환영합니다.<br>
+                대시보드 페이지에 무사히 접속하셨습니다.
+            </p>
+            
+            <button onclick="location.href='index.html'" style="margin-top: 20px;">메인 화면으로 돌아가기</button>
+        </div>
+    </div>
+
+    <script>
+        // 간단한 환영 문구를 위해 방금 로그인한 사용자 이름을 LocalStorage에서 가져옵니다
+        document.addEventListener('DOMContentLoaded', () => {
+            const currentUserName = localStorage.getItem('currentUserName');
+            if(currentUserName) {
+                document.getElementById('user-name-display').innerText = currentUserName;
+            }
+        });
+    </script>
+</body>
+</html>
