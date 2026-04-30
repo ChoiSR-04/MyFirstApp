@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>대시보드 | MyFirstApp</title>
     <meta name="description" content="로그인 성공 후 나타나는 프리미엄 대시보드 페이지입니다.">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Inter:wght@400;500;700&display=swap"
+        rel="stylesheet">
     <!-- Confetti Library -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <style>
@@ -31,8 +34,15 @@
         }
 
         @keyframes slideUp {
-            0% { opacity: 0; transform: translateY(40px) scale(0.95); }
-            100% { opacity: 1; transform: translateY(0) scale(1); }
+            0% {
+                opacity: 0;
+                transform: translateY(40px) scale(0.95);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
 
         .icon-box {
@@ -50,8 +60,15 @@
         }
 
         @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
         }
 
         .welcome-title {
@@ -120,6 +137,7 @@
         }
     </style>
 </head>
+
 <body>
     <!-- Background Floating Shapes -->
     <div class="floating-shape shape-1"></div>
@@ -145,7 +163,7 @@
                     <span class="stat-label">Last Login</span>
                 </div>
             </div>
-            
+
             <button onclick="location.href='index.html'">서비스 시작하기</button>
             <button class="logout-btn" onclick="handleLogout()">로그아웃</button>
         </div>
@@ -154,13 +172,13 @@
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const currentUserName = localStorage.getItem('currentUserName');
-            if(currentUserName) {
+            if (currentUserName) {
                 document.getElementById('user-name-display').innerText = currentUserName;
             }
 
             // 오늘 날짜 표시
             const now = new Date();
-            const dateStr = `${(now.getMonth()+1).toString().padStart(2, '0')}.${now.getDate().toString().padStart(2, '0')}`;
+            const dateStr = `${(now.getMonth() + 1).toString().padStart(2, '0')}.${now.getDate().toString().padStart(2, '0')}`;
             document.getElementById('current-date').innerText = dateStr;
 
             // 폭죽 효과 (Confetti)
@@ -173,20 +191,20 @@
             var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
 
             function randomInRange(min, max) {
-              return Math.random() * (max - min) + min;
+                return Math.random() * (max - min) + min;
             }
 
-            var interval = setInterval(function() {
-              var timeLeft = animationEnd - Date.now();
+            var interval = setInterval(function () {
+                var timeLeft = animationEnd - Date.now();
 
-              if (timeLeft <= 0) {
-                return clearInterval(interval);
-              }
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
 
-              var particleCount = 50 * (timeLeft / duration);
-              // since particles fall down, start a bit higher than random
-              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
-              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+                var particleCount = 50 * (timeLeft / duration);
+                // since particles fall down, start a bit higher than random
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
             }, 250);
         }
 
@@ -196,5 +214,5 @@
         }
     </script>
 </body>
-</html>
 
+</html>
